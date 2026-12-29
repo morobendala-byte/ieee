@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فهم توثيق IEEE ببساطة</title>
+<meta name="claude:search" content="دليل تفاعلي بالعربي لتوثيق IEEE: ترقيم المصادر، قوالب الكتاب والمقال والموقع، لعبة محقق المراجع، واختبار قصير.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--fg:#10234f;--navy:#0c2257;--gold:#f2b51d;--line:#dbe2f0;--ok:#157347;--no:#b02a37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1228;--card:#142044;--fg:#e9eefc;--line:#2b3a68;--ok:#63d39a;--no:#ff8b95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1228;--card:#142044;--fg:#e9eefc;--line:#2b3a68;--ok:#63d39a;--no:#ff8b95;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 Tajawal,Tahoma,sans-serif}
+header{background:#0c2257;color:#fff;padding:28px 16px;text-align:center;border-bottom:6px solid var(--gold)}
+header h1{margin:0;font-size:2rem;line-height:1.4}
+header p{margin:6px 0 0}
+main{max-width:620px;margin:auto;padding:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav a{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;text-decoration:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+h2{margin:0 0 6px;font-size:1.35rem;border-inline-start:6px solid var(--gold);padding-inline-start:10px}
+button{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer;padding:9px 12px;margin:4px 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold)}
+button.on{border-color:var(--gold)}
+.w{display:block;width:100%;text-align:right}
+.en{direction:ltr;text-align:left}
+.box{background:var(--bg);border-radius:10px;padding:10px 14px;min-height:2.5em;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--no);font-weight:800}
+footer{text-align:center;padding:16px}
+.part{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+.part>b{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--gold);color:#0c2257}
+.part>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.part small{font-weight:800;font-size:.95rem}
+#tabs{display:flex;gap:8px}#tabs button{flex:1;font-weight:800}
+#tabs button.on{background:#0c2257;color:#fff}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);height:8px;background:var(--line);z-index:2}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0c2257;z-index:3}
+.note{background:var(--bg);border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0}
+#done{text-align:center;font-size:1.3rem;border:3px solid var(--gold);border-radius:14px;padding:16px;margin-top:10px;animation:pop .6s ease-out}
+#done span{display:block;font-size:3rem}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#done{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>فهم توثيق IEEE ببساطة</h1>
+<p>افهم التوثيق بالتجربة</p>
+<p>إعداد: <b><bdi>معاذ مختار</bdi></b></p>
+</header>
+<div id="bar"><i></i></div>
+<main>
+<nav><a href="#num">الترقيم</a><a href="#types">كتابة المرجع</a><a href="#game">المحقق</a><a href="#quiz">اختبر نفسك</a></nav>
+
+<section id="num">
+<h2>١. كيف تُرقَّم المصادر؟</h2>
+<div class="note"><b>القاعدة قبل التجربة:</b><br>
+• عندما تأخذ معلومة من مصدر، ضع بعدها رقمًا بين قوسين مربعين، مثل [1].<br>
+• أول مصدر تذكره رقمه [1]، والمصدر الجديد بعده [2].<br>
+• إذا رجعت لمصدر سابق، استعمل رقمه نفسه.<br>
+• في آخر المشروع، اكتب قائمة <bdi>References</bdi> بنفس الأرقام.</div>
+<p><b>جرّب الآن:</b> اضغط على الجمل بأي ترتيب. الرقم يُعطى حسب <b>أول ظهور</b>.</p>
+<div id="sents"></div>
+<div class="box en"><b>References</b><div id="refs"></div></div>
+<p id="msg" role="status"></p>
+</section>
+
+<section id="types">
+<h2>٢. كيف تكتب المرجع؟</h2>
+<div class="note"><b>ما هو المرجع؟</b><br>
+هو «بطاقة تعريف» للمصدر، تساعد القارئ على الوصول إليه. يجيب بالترتيب عن: <b>من</b> كتبه؟ <b>ماذا</b> كتب؟ <b>أين</b> نُشر؟ <b>متى</b>؟<br>
+وتختلف التفاصيل حسب نوع المصدر: كتاب أو مقال أو موقع.</div>
+<p><b>١)</b> اختر نوع المصدر. <b>٢)</b> اقرأ كل جزء بالترتيب.</p>
+<div id="tabs"></div>
+<div id="parts"></div>
+<p><b>هكذا يظهر المرجع كاملًا:</b></p>
+<div class="box en" id="tpl"></div>
+</section>
+
+<section id="game">
+<h2>٣. محقق المراجع 🔍</h2>
+<p>طالب كتب: «الضوضاء تحد من سرعة نقل البيانات بشكل موثوق». ما أقوى مصدر يثبت ذلك؟</p>
+<p><b>اختر إجابة:</b></p>
+<div id="sus"></div>
+<p id="verdict" role="status"></p>
+<div id="make" hidden>
+<p><b>ركّب المرجع:</b> اضغط على القطع بالترتيب.</p>
+<div class="box en" id="out"></div>
+<div class="en" id="pieces"></div>
+<p id="hint" role="status"></p>
+</div>
+</section>
+
+<section id="quiz">
+<h2>٤. اختبر نفسك</h2>
+<p id="q"></p>
+<div id="opts"></div>
+<p id="fb" role="status"></p>
+<div id="done" role="status" hidden></div>
+</section>
+<button class="w" onclick="location.hash='';start()">أعد من البداية</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function btn(parent,html,fn,cls){const b=document.createElement('button');b.innerHTML=html;b.className=cls||'';b.onclick=()=>fn(b);$(parent).append(b);return b}
+function say(id,text,good){$(id).textContent=text;$(id).className=good===undefined?'':good?'ok':'no'}
+const src={s:'C. E. Shannon, “A mathematical theory of communication,” <i>Bell Syst. Tech. J.</i>, 1948.',n:'H. Nyquist, “Certain topics in telegraph transmission theory,” <i>Trans. AIEE</i>, 1928.'};
+const sents=[['للقناة المشوشة سعة قصوى لنقل المعلومات','s'],['معدل الإرسال مرتبط بعرض النطاق','n'],['الضوضاء تحد من سرعة الإرسال الموثوق','s']];
+const types={
+'📘 كتاب':[['المؤلفان','J. W. Creswell and J. D. Creswell,'],['عنوان الكتاب (مائل)','<i>Research Design</i>,'],['رقم الطبعة','5th ed.'],['مكان النشر','Thousand Oaks, CA, USA:'],['الناشر','SAGE Publications,'],['سنة النشر','2018.']],
+'📄 مقال':[['الكاتب','C. E. Shannon,'],['عنوان المقال (بين تنصيص)','“A mathematical theory of communication,”'],['اسم المجلة (مائل)','<i>Bell Syst. Tech. J.</i>,'],['المجلد والعدد','vol. 27, no. 3,'],['الصفحات','pp. 379–423,'],['الشهر والسنة','Jul. 1948.']],
+'🌐 موقع':[['الكاتب أو الجهة','IEEE.'],['عنوان الصفحة (بين تنصيص)','“IEEE Reference Guide.”'],['اسم الموقع (مائل)','<i>IEEE Author Center</i>.'],['تاريخ دخولك للموقع','Accessed: Dec. 28, 2026.'],['الرابط','[Online]. Available: (page URL)']]};
+function show(k){
+$('parts').innerHTML=types[k].map(([l,v],i)=>'<div class="part"><b>'+(i+1)+'</b><div><small>'+l+'</small><div class="en" dir="ltr">'+v+'</div></div></div>').join('');
+$('tpl').innerHTML='[1] '+types[k].map(x=>x[1]).join(' ');
+}
+const sus=[['📱 منشور في صفحة تقنية، بلا مراجع','لا يُعرف كاتبه ولا مصدر معلومته.'],['📝 مدونة لمهندس معروف تشرح نظرية Shannon','مفيدة للفهم، لكنها مصدر ثانوي. ارجع إلى الأصل.'],['📄 مقال Shannon في مجلة علمية، 1948','']];
+const P=['C. E. Shannon,','“A mathematical theory of communication,”','<i>Bell Syst. Tech. J.</i>,','vol. 27, no. 3,','pp. 379–423,','Jul. 1948.'];
+const names=['اسم الكاتب','عنوان المقال','اسم المجلة','المجلد والعدد','الصفحات','التاريخ'];
+const Q=[['ذكرت المصدر [1] مرة أخرى. ما رقمه؟',['[1]','[2]','رقم جديد حسب الصفحة'],0],['كيف تُرتَّب قائمة المراجع؟',['أبجديًا','حسب أول ظهور في النص','حسب سنة النشر'],1],['أعدت صياغة فكرة بأسلوبك. هل توثقها؟',['لا، فالكلام كلامي','نعم، الفكرة ليست لي','فقط إن كانت طويلة'],1]];
+let order,n,qi;
+function question(){
+const [q,o,c]=Q[qi];$('q').textContent=(qi+1)+' / '+Q.length+' — '+q;$('opts').innerHTML='';say('fb','');$('done').hidden=true;
+o.forEach((t,i)=>btn('opts',t,()=>{
+if($('fb').className==='ok')return;
+if(i!==c){say('fb','❌ حاول مرة أخرى',false);return}
+say('fb','✅ صحيح',true);
+if(qi<Q.length-1)timer=setTimeout(()=>{qi++;question()},900);
+else{const d=$('done');d.innerHTML='<span>🎉🏆🎉</span><b>مبروك! أتقنت توثيق IEEE</b><br>أجبت عن الأسئلة الثلاثة';d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'center'})}
+},'w'));
+}
+let timer;
+function start(){
+clearTimeout(timer);
+order=[];n=0;qi=0;
+['sents','refs','tabs','sus','pieces'].forEach(i=>$(i).innerHTML='');
+say('msg','');say('verdict','');say('hint','');$('make').hidden=true;$('out').textContent='[1] ';
+sents.forEach(([t,k])=>btn('sents',t+'.',b=>{
+if(b.classList.contains('on'))return;
+const seen=order.includes(k);if(!seen)order.push(k);
+const num=order.indexOf(k)+1;b.textContent=t+' ['+num+'].';b.classList.add('on');
+$('refs').innerHTML=order.map((x,i)=>'<p>['+(i+1)+'] '+src[x]+'</p>').join('');
+say('msg',seen?'نفس المصدر، إذن نفس الرقم ['+num+']':'مصدر جديد، إذن رقم جديد ['+num+']',true);
+},'w'));
+Object.keys(types).forEach((k,i)=>{const b=btn('tabs',k,b=>{[...$('tabs').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');show(k)});if(!i)b.click()});
+sus.forEach(([t,why],i)=>btn('sus',t,b=>{
+b.classList.add('on');
+if(i===2){say('verdict','✅ أحسنت! المصدر الأصلي المحكّم هو الأقوى.',true);$('make').hidden=false}
+else say('verdict','❌ '+why,false);
+},'w'));
+[3,5,1,0,4,2].forEach(i=>btn('pieces',P[i],b=>{
+if(i!==n){say('hint','المطلوب الآن: '+names[n],false);return}
+$('out').insertAdjacentHTML('beforeend',P[i]+' ');b.hidden=true;n++;
+say('hint',n===P.length?'🎉 انتهت القضية، ومرجعك صحيح!':'صحيح، واصل.',true);
+}));
+question();
+}
+start();
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').firstChild.style.width=100*h.scrollTop/(h.scrollHeight-h.clientHeight||1)+'%'});
+</script>
+</body>
+</html>
