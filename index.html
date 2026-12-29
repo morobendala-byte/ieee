@@ -121,20 +121,21 @@ const sus=[['📱 منشور في صفحة تقنية، بلا مراجع','لا
 const P=['C. E. Shannon,','“A mathematical theory of communication,”','<i>Bell Syst. Tech. J.</i>,','vol. 27, no. 3,','pp. 379–423,','Jul. 1948.'];
 const names=['اسم الكاتب','عنوان المقال','اسم المجلة','المجلد والعدد','الصفحات','التاريخ'];
 const Q=[['ذكرت المصدر [1] مرة أخرى. ما رقمه؟',['[1]','[2]','رقم جديد حسب الصفحة'],0],['كيف تُرتَّب قائمة المراجع؟',['أبجديًا','حسب أول ظهور في النص','حسب سنة النشر'],1],['أعدت صياغة فكرة بأسلوبك. هل توثقها؟',['لا، فالكلام كلامي','نعم، الفكرة ليست لي','فقط إن كانت طويلة'],1]];
-let order,n,qi,score;
+let order,n,qi;
 function question(){
 const [q,o,c]=Q[qi];$('q').textContent=(qi+1)+' / '+Q.length+' — '+q;$('opts').innerHTML='';say('fb','');$('done').hidden=true;
 o.forEach((t,i)=>btn('opts',t,()=>{
-if($('fb').textContent)return;
-const good=i===c;if(good)score++;
-say('fb',good?'✅ صحيح':'❌ الجواب الصحيح: '+o[c],good);
-if(qi<Q.length-1)timer=setTimeout(()=>{qi++;question()},good?900:2500);else{const d=$('done');d.innerHTML='<span>🎉🏆🎉</span><b>'+(score===Q.length?'مبروك! أتقنت توثيق IEEE':'أحسنت! أكملت الاختبار')+'</b><br>نتيجتك '+score+' من '+Q.length;d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'center'})}
+if($('fb').className==='ok')return;
+if(i!==c){say('fb','❌ حاول مرة أخرى',false);return}
+say('fb','✅ صحيح',true);
+if(qi<Q.length-1)timer=setTimeout(()=>{qi++;question()},900);
+else{const d=$('done');d.innerHTML='<span>🎉🏆🎉</span><b>مبروك! أتقنت توثيق IEEE</b><br>أجبت عن الأسئلة الثلاثة';d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'center'})}
 },'w'));
 }
 let timer;
 function start(){
 clearTimeout(timer);
-order=[];n=0;qi=0;score=0;
+order=[];n=0;qi=0;
 ['sents','refs','tabs','sus','pieces'].forEach(i=>$(i).innerHTML='');
 say('msg','');say('verdict','');say('hint','');$('make').hidden=true;$('out').textContent='[1] ';
 sents.forEach(([t,k])=>btn('sents',t+'.',b=>{
