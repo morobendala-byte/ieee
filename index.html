@@ -3,125 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>افهم توثيق IEEE</title>
-<meta name="claude:search" content="شرح تفاعلي مبسط لنظام التوثيق IEEE بالعربي. يضغط الطالب على الجمل ليرى ترقيم المصادر، وعلى أجزاء المرجع ليعرف معناها.">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<title>فهم توثيق IEEE ببساطة</title>
+<meta name="claude:search" content="دليل تفاعلي بالعربي لتوثيق IEEE: ترقيم المصادر، قوالب الكتاب والمقال والموقع، لعبة محقق المراجع، واختبار قصير.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#0c2257;--soft:#eef2fa;--gold:#f2b51d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1530;--fg:#e9eefc;--soft:#17244a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1530;--fg:#e9eefc;--soft:#17244a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f4f6fb;--card:#fff;--fg:#10234f;--navy:#0c2257;--gold:#f2b51d;--line:#dbe2f0;--ok:#157347;--no:#b02a37;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1228;--card:#142044;--fg:#e9eefc;--line:#2b3a68;--ok:#63d39a;--no:#ff8b95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1228;--card:#142044;--fg:#e9eefc;--line:#2b3a68;--ok:#63d39a;--no:#ff8b95;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 Tajawal,Tahoma,sans-serif}
-main{max-width:600px;margin:auto;padding:16px}
-h1{font-size:2rem;border-bottom:6px solid var(--gold);line-height:1.4}
-h2{margin:32px 0 4px;font-size:1.3rem}
-button{font:inherit;color:inherit;background:var(--soft);border:2px solid transparent;border-radius:8px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--gold)}
-.s{display:block;width:100%;text-align:right;padding:10px;margin:8px 0}
-.on{border-color:var(--gold)}
-.box{background:var(--soft);border-radius:8px;padding:12px;min-height:2em}
+header{background:#0c2257;color:#fff;padding:28px 16px;text-align:center;border-bottom:6px solid var(--gold)}
+header h1{margin:0;font-size:2rem;line-height:1.4}
+header p{margin:6px 0 0}
+main{max-width:620px;margin:auto;padding:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav a{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;text-decoration:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+h2{margin:0 0 6px;font-size:1.35rem;border-inline-start:6px solid var(--gold);padding-inline-start:10px}
+button{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;cursor:pointer;padding:9px 12px;margin:4px 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold)}
+button.on{border-color:var(--gold)}
+.w{display:block;width:100%;text-align:right}
 .en{direction:ltr;text-align:left}
-.en button{margin:3px;background:var(--bg);border-color:var(--soft)}
-.en button.on{border-color:var(--gold)}
-.w{display:block;width:100%;text-align:right;padding:8px 12px;margin:4px 0}
+.box{background:var(--bg);border-radius:10px;padding:10px 14px;min-height:2.5em;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--no);font-weight:800}
+footer{text-align:center;padding:16px}
+.part{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+.part>b{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--gold);color:#0c2257}
+.part>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.part small{font-weight:800;font-size:.95rem}
+#tabs{display:flex;gap:8px}#tabs button{flex:1;font-weight:800}
+#tabs button.on{background:#0c2257;color:#fff}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);height:8px;background:var(--line);z-index:2}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0c2257;z-index:3}
+.note{background:var(--bg);border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0}
+#done{text-align:center;font-size:1.3rem;border:3px solid var(--gold);border-radius:14px;padding:16px;margin-top:10px;animation:pop .6s ease-out}
+#done span{display:block;font-size:3rem}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#done{animation:none}}
 </style>
 </head>
 <body>
+<header>
+<h1>فهم توثيق IEEE ببساطة</h1>
+<p>افهم التوثيق بالتجربة</p>
+<p>إعداد: <b><bdi>معاذ مختار</bdi></b></p>
+</header>
+<div id="bar"><i></i></div>
 <main>
-<h1>افهم توثيق IEEE في دقيقتين</h1>
-<p>الفكرة بسيطة: <b>رقم في النص</b>، ونفس الرقم أمام <b>المصدر في آخر المشروع</b>.</p>
+<nav><a href="#num">الترقيم</a><a href="#types">كتابة المرجع</a><a href="#game">المحقق</a><a href="#quiz">اختبر نفسك</a></nav>
 
-<h2>١. اضغط على الجمل بأي ترتيب</h2>
-<p>ولاحظ كيف يأخذ كل مصدر رقمه.</p>
+<section id="num">
+<h2>١. كيف تُرقَّم المصادر؟</h2>
+<div class="note"><b>القاعدة قبل التجربة:</b><br>
+• عندما تأخذ معلومة من مصدر، ضع بعدها رقمًا بين قوسين مربعين، مثل [1].<br>
+• أول مصدر تذكره رقمه [1]، والمصدر الجديد بعده [2].<br>
+• إذا رجعت لمصدر سابق، استعمل رقمه نفسه.<br>
+• في آخر المشروع، اكتب قائمة <bdi>References</bdi> بنفس الأرقام.</div>
+<p><b>جرّب الآن:</b> اضغط على الجمل بأي ترتيب. الرقم يُعطى حسب <b>أول ظهور</b>.</p>
 <div id="sents"></div>
-<b>References</b>
-<ol id="refs" class="box en"></ol>
+<div class="box en"><b>References</b><div id="refs"></div></div>
 <p id="msg" role="status"></p>
-<button id="reset" class="s">أعد من البداية</button>
+</section>
 
-<h2>٢. اضغط على أي جزء في المرجع</h2>
-<div class="box en" id="parts"></div>
-<p class="box" id="info" role="status">كل جزء يجيب عن سؤال.</p>
+<section id="types">
+<h2>٢. كيف تكتب المرجع؟</h2>
+<div class="note"><b>ما هو المرجع؟</b><br>
+هو «بطاقة تعريف» للمصدر، تساعد القارئ على الوصول إليه. يجيب بالترتيب عن: <b>من</b> كتبه؟ <b>ماذا</b> كتب؟ <b>أين</b> نُشر؟ <b>متى</b>؟<br>
+وتختلف التفاصيل حسب نوع المصدر: كتاب أو مقال أو موقع.</div>
+<p><b>١)</b> اختر نوع المصدر. <b>٢)</b> اقرأ كل جزء بالترتيب.</p>
+<div id="tabs"></div>
+<div id="parts"></div>
+<p><b>هكذا يظهر المرجع كاملًا:</b></p>
+<div class="box en" id="tpl"></div>
+</section>
 
-<h2>٣. قبل أن تسلّم</h2>
-<ul>
-<li>كل رقم في النص له مرجع في القائمة.</li>
-<li>كل مرجع في القائمة مذكور في النص.</li>
-<li>الترقيم حسب أول ظهور، لا حسب الحروف.</li>
-</ul>
-<hr>
-
-<h2>🔍 محقق المراجع</h2>
-<p><b>القضية:</b> طالب كتب في مشروعه: «الضوضاء تحد من سرعة نقل البيانات بشكل موثوق». ما المصدر الذي يثبت كلامه؟</p>
-<p>اضغط على كل مشتبه فيه واطّلع على ملفه.</p>
-<div id="s"></div>
-<p class="box" id="file" role="status">ملف المشتبه فيه يظهر هنا.</p>
-<button class="w" id="pick" hidden>هذا هو المصدر ✔</button>
-<p id="v" role="status"></p>
-<section id="build" hidden>
-<h3>ركّب المرجع</h3>
-<p>اضغط على القطع بترتيب IEEE.</p>
+<section id="game">
+<h2>٣. محقق المراجع 🔍</h2>
+<p>طالب كتب: «الضوضاء تحد من سرعة نقل البيانات بشكل موثوق». ما أقوى مصدر يثبت ذلك؟</p>
+<p><b>اختر إجابة:</b></p>
+<div id="sus"></div>
+<p id="verdict" role="status"></p>
+<div id="make" hidden>
+<p><b>ركّب المرجع:</b> اضغط على القطع بالترتيب.</p>
 <div class="box en" id="out"></div>
 <div class="en" id="pieces"></div>
-<p id="m" role="status"></p>
+<p id="hint" role="status"></p>
+</div>
 </section>
-<button class="w" id="again">أعد من البداية</button>
+
+<section id="quiz">
+<h2>٤. اختبر نفسك</h2>
+<p id="q"></p>
+<div id="opts"></div>
+<p id="fb" role="status"></p>
+<div id="done" role="status" hidden></div>
+</section>
+<button class="w" onclick="location.hash='';start()">أعد من البداية</button>
 </main>
 <script>
 const $=id=>document.getElementById(id);
+function btn(parent,html,fn,cls){const b=document.createElement('button');b.innerHTML=html;b.className=cls||'';b.onclick=()=>fn(b);$(parent).append(b);return b}
+function say(id,text,good){$(id).textContent=text;$(id).className=good===undefined?'':good?'ok':'no'}
 const src={s:'C. E. Shannon, “A mathematical theory of communication,” <i>Bell Syst. Tech. J.</i>, 1948.',n:'H. Nyquist, “Certain topics in telegraph transmission theory,” <i>Trans. AIEE</i>, 1928.'};
-const sents=[['للقناة المشوشة سعة قصوى لنقل المعلومات','s'],['معدل الإرسال مربوط بعرض النطاق','n'],['الضوضاء تحد من سرعة الإرسال الموثوق','s']];
-let order=[];
-function draw(){$('refs').innerHTML=order.map(k=>'<li>'+src[k]+'</li>').join('')}
-function build(){
-order=[];$('sents').innerHTML='';$('msg').textContent='';draw();
-sents.forEach(([t,k])=>{
-const b=document.createElement('button');b.className='s';b.textContent=t+'.';
-b.onclick=()=>{
+const sents=[['للقناة المشوشة سعة قصوى لنقل المعلومات','s'],['معدل الإرسال مرتبط بعرض النطاق','n'],['الضوضاء تحد من سرعة الإرسال الموثوق','s']];
+const types={
+'📘 كتاب':[['المؤلفان','J. W. Creswell and J. D. Creswell,'],['عنوان الكتاب (مائل)','<i>Research Design</i>,'],['رقم الطبعة','5th ed.'],['مكان النشر','Thousand Oaks, CA, USA:'],['الناشر','SAGE Publications,'],['سنة النشر','2018.']],
+'📄 مقال':[['الكاتب','C. E. Shannon,'],['عنوان المقال (بين تنصيص)','“A mathematical theory of communication,”'],['اسم المجلة (مائل)','<i>Bell Syst. Tech. J.</i>,'],['المجلد والعدد','vol. 27, no. 3,'],['الصفحات','pp. 379–423,'],['الشهر والسنة','Jul. 1948.']],
+'🌐 موقع':[['الكاتب أو الجهة','IEEE.'],['عنوان الصفحة (بين تنصيص)','“IEEE Reference Guide.”'],['اسم الموقع (مائل)','<i>IEEE Author Center</i>.'],['تاريخ دخولك للموقع','Accessed: Dec. 28, 2026.'],['الرابط','[Online]. Available: (page URL)']]};
+function show(k){
+$('parts').innerHTML=types[k].map(([l,v],i)=>'<div class="part"><b>'+(i+1)+'</b><div><small>'+l+'</small><div class="en" dir="ltr">'+v+'</div></div></div>').join('');
+$('tpl').innerHTML='[1] '+types[k].map(x=>x[1]).join(' ');
+}
+const sus=[['📱 منشور في صفحة تقنية، بلا مراجع','لا يُعرف كاتبه ولا مصدر معلومته.'],['📝 مدونة لمهندس معروف تشرح نظرية Shannon','مفيدة للفهم، لكنها مصدر ثانوي. ارجع إلى الأصل.'],['📄 مقال Shannon في مجلة علمية، 1948','']];
+const P=['C. E. Shannon,','“A mathematical theory of communication,”','<i>Bell Syst. Tech. J.</i>,','vol. 27, no. 3,','pp. 379–423,','Jul. 1948.'];
+const names=['اسم الكاتب','عنوان المقال','اسم المجلة','المجلد والعدد','الصفحات','التاريخ'];
+const Q=[['ذكرت المصدر [1] مرة أخرى. ما رقمه؟',['[1]','[2]','رقم جديد حسب الصفحة'],0],['كيف تُرتَّب قائمة المراجع؟',['أبجديًا','حسب أول ظهور في النص','حسب سنة النشر'],1],['أعدت صياغة فكرة بأسلوبك. هل توثقها؟',['لا، فالكلام كلامي','نعم، الفكرة ليست لي','فقط إن كانت طويلة'],1]];
+let order,n,qi,score;
+function question(){
+const [q,o,c]=Q[qi];$('q').textContent=(qi+1)+' / '+Q.length+' — '+q;$('opts').innerHTML='';say('fb','');$('done').hidden=true;
+o.forEach((t,i)=>btn('opts',t,()=>{
+if($('fb').textContent)return;
+const good=i===c;if(good)score++;
+say('fb',good?'✅ صحيح':'❌ الجواب الصحيح: '+o[c],good);
+if(qi<Q.length-1)timer=setTimeout(()=>{qi++;question()},good?900:2500);else{const d=$('done');d.innerHTML='<span>🎉🏆🎉</span><b>'+(score===Q.length?'مبروك! أتقنت توثيق IEEE':'أحسنت! أكملت الاختبار')+'</b><br>نتيجتك '+score+' من '+Q.length;d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'center'})}
+},'w'));
+}
+let timer;
+function start(){
+clearTimeout(timer);
+order=[];n=0;qi=0;score=0;
+['sents','refs','tabs','sus','pieces'].forEach(i=>$(i).innerHTML='');
+say('msg','');say('verdict','');say('hint','');$('make').hidden=true;$('out').textContent='[1] ';
+sents.forEach(([t,k])=>btn('sents',t+'.',b=>{
 if(b.classList.contains('on'))return;
 const seen=order.includes(k);if(!seen)order.push(k);
-const n=order.indexOf(k)+1;
-b.textContent=t+' ['+n+'].';b.classList.add('on');draw();
-$('msg').textContent=seen?'نفس المصدر، إذن نفس الرقم ['+n+'].':'مصدر جديد، إذن رقم جديد ['+n+'].';
-};
-$('sents').append(b);
-});
-}
-$('reset').onclick=build;build();
-[['C. E. Shannon,','من كتبه؟ الحروف الأولى من الاسم وبعدها اللقب.'],['“A mathematical theory of communication,”','ما عنوان المقال؟ يوضع بين علامتي تنصيص.'],['Bell Syst. Tech. J.,','أين نُشر؟ يُكتب اسم المجلة بخط مائل.'],['vol. 27, no. 3,','أي مجلد وأي عدد؟'],['pp. 379–423,','من أي صفحة لأي صفحة؟'],['Jul. 1948.','متى نُشر؟ الشهر والسنة.']].forEach(([t,d],i)=>{
-const b=document.createElement('button');b.textContent=t;if(i==2)b.style.fontStyle='italic';
-b.onclick=()=>{document.querySelectorAll('#parts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('info').textContent=d};
-$('parts').append(b);
-});
-</script>
-<script>
-(()=>{
-
-const S=[
-['📱 منشور فيسبوك','الكاتب: صفحة «معلومات تقنية». بلا تاريخ واضح، وبلا مصادر.','لا تعرف من كتبه ولا من أين أتى بالمعلومة.'],
-['🌐 مقال في موقع','الكاتب: غير مذكور. التاريخ: غير مذكور. الموقع مليء بالإعلانات.','مصدر بدون كاتب ولا تاريخ يصعب الوثوق به.'],
-['📄 مقال علمي','الكاتب: C. E. Shannon. المجلة: Bell System Technical Journal. السنة: 1948.','']];
-const P=['C. E. Shannon,','“A mathematical theory of communication,”','<i>Bell Syst. Tech. J.</i>,','vol. 27, no. 3,','pp. 379–423,','Jul. 1948.'];
-let cur,n;
-function start(){
-$('s').innerHTML='';$('pieces').innerHTML='';$('out').textContent='[1] ';$('v').textContent=$('m').textContent='';
-$('file').textContent='ملف المشتبه فيه يظهر هنا.';$('pick').hidden=$('build').hidden=true;n=0;
-S.forEach((x,i)=>{const b=document.createElement('button');b.className='w';b.textContent=x[0];
-b.onclick=()=>{cur=i;$('file').textContent=x[1];$('pick').hidden=false;$('v').textContent=''};$('s').append(b)});
-[3,5,1,0,4,2].forEach(i=>{const b=document.createElement('button');b.innerHTML=P[i];
-b.onclick=()=>{
-if(i!==n){$('m').textContent=['ابدأ باسم الكاتب.','بعد الكاتب يأتي عنوان المقال.','الآن اسم المجلة.','الآن المجلد والعدد.','الآن الصفحات.','وأخيرًا التاريخ.'][n];return}
+const num=order.indexOf(k)+1;b.textContent=t+' ['+num+'].';b.classList.add('on');
+$('refs').innerHTML=order.map((x,i)=>'<p>['+(i+1)+'] '+src[x]+'</p>').join('');
+say('msg',seen?'نفس المصدر، إذن نفس الرقم ['+num+']':'مصدر جديد، إذن رقم جديد ['+num+']',true);
+},'w'));
+Object.keys(types).forEach((k,i)=>{const b=btn('tabs',k,b=>{[...$('tabs').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');show(k)});if(!i)b.click()});
+sus.forEach(([t,why],i)=>btn('sus',t,b=>{
+b.classList.add('on');
+if(i===2){say('verdict','✅ أحسنت! المصدر الأصلي المحكّم هو الأقوى.',true);$('make').hidden=false}
+else say('verdict','❌ '+why,false);
+},'w'));
+[3,5,1,0,4,2].forEach(i=>btn('pieces',P[i],b=>{
+if(i!==n){say('hint','المطلوب الآن: '+names[n],false);return}
 $('out').insertAdjacentHTML('beforeend',P[i]+' ');b.hidden=true;n++;
-$('m').textContent=n===P.length?'✅ انتهت القضية! مرجعك صحيح.':'صحيح، واصل.';
-};$('pieces').append(b)});
+say('hint',n===P.length?'🎉 انتهت القضية، ومرجعك صحيح!':'صحيح، واصل.',true);
+}));
+question();
 }
-$('pick').onclick=()=>{
-if(cur===2){$('v').textContent='أحسنت يا محقق! مقال محكّم ومعروف الكاتب والمجلة والسنة.';$('build').hidden=false;$('build').scrollIntoView({behavior:'smooth'})}
-else $('v').textContent='ليس هو. '+S[cur][2];
-};
 start();
-$('again').onclick=start;
-})();
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').firstChild.style.width=100*h.scrollTop/(h.scrollHeight-h.clientHeight||1)+'%'});
 </script>
 </body>
 </html>
